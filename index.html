@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตู้คีบความรักของพวกเรา 🧸💖</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffeef8 0%, #ffd6e8 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            color: #d63384;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px #ffffff;
+            font-size: 24px;
+            text-align: center;
+            padding: 0 10px;
+        }
+
+        /* โครงสร้างตู้คีบ */
+        .claw-machine {
+            width: 320px;
+            height: 450px;
+            background-color: #ff65a3;
+            border: 8px solid #d63384;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        /* หน้ากระจกตู้ */
+        .glass-window {
+            width: 100%;
+            height: 70%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.6) 0%, rgba(255,230,240,0.3) 100%);
+            position: relative;
+            border-bottom: 8px solid #d63384;
+        }
+
+        /* ขาคีบ */
+        .claw-arm {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 6px;
+            height: 40px;
+            background-color: #777;
+            transform: translateX(-50%);
+            transition: all 0.5s ease;
+            z-index: 5;
+        }
+
+        .claw-hand {
+            position: absolute;
+            bottom: -15px;
+            left: -12px;
+            width: 30px;
+            height: 20px;
+            background-color: #555;
+            border-radius: 50% 50% 0 0;
+        }
+
+        /* โซนลูกบอลคูปอง */
+        .pool {
+            position: absolute;
+            bottom: 10px;
+            width: 100%;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 0 10px;
+        }
+
+        .ball {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            margin: 2px;
+            box-shadow: inset -3px -3px 5px rgba(0,0,0,0.2), 2px 2px 5px rgba(0,0,0,0.1);
+            animation: float 3s ease-in-out infinite alternate;
+        }
+
+        /* สุ่มสีลูกบอล */
+        .ball:nth-child(odd) { background-color: #ff9ebb; animation-delay: 0.5s; }
+        .ball:nth-child(even) { background-color: #9effeb; animation-delay: 0.2s; }
+        .ball:nth-child(3n) { background-color: #fff69e; animation-delay: 0.8s; }
+        .ball:nth-child(4n) { background-color: #c99eff; animation-delay: 1.1s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-5px) rotate(10deg); }
+        }
+
+        /* โซนควบคุมด้านล่าง */
+        .control-panel {
+            width: 100%;
+            height: 30%;
+            background-color: #ff85b3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-push {
+            width: 80px;
+            height: 80px;
+            background-color: #ff3366;
+            border: 5px solid #ffffff;
+            border-radius: 50%;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #b3143c, 0 8px 15px rgba(0,0,0,0.3);
+            transition: all 0.1s ease;
+            outline: none;
+        }
+
+        .btn-push:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #b3143c, 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .btn-push:disabled {
+            background-color: #cccccc;
+            box-shadow: 0 4px 0 #999999;
+            cursor: not-allowed;
+        }
+
+        /* ป๊อปอัปเฉลยรางวัล */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 99;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            border: 5px solid #ff65a3;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .coupon-card {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            border: 3px dashed #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .close-btn {
+            background-color: #ff65a3;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .close-btn:hover {
+            background-color: #d63384;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🧸 ตู้คีบใจสุ่มคูปองวันเกิดแฟนคนดี 💖</h1>
+
+    <div class="claw-machine">
+        <div class="glass-window">
+            <!-- ขาคีบ -->
+            <div class="claw-arm" id="clawArm">
+                <div class="claw-hand"></div>
+            </div>
+
+            <!-- ลูกบอลในตู้ -->
+            <div class="pool">
+                <div class="ball"></div><div class="ball"></div><div class="ball"></div>
+                <div class="ball"></div><div class="ball"></div><div class="ball"></div>
+                <div class="ball"></div><div class="ball"></div><div class="ball"></div>
+                <div class="ball"></div><div class="ball"></div><div class="ball"></div>
+            </div>
+        </div>
+
+        <div class="control-panel">
+            <button class="btn-push" id="catchBtn" onclick="startClaw()">คีบเลย!</button>
+        </div>
+    </div>
+
+    <!-- หน้าต่างป๊อปอัปแสดงผลคูปอง -->
+    <div class="modal" id="resultModal">
+        <div class="modal-content">
+            <h2>🎉 ยินดีด้วยน้าาา! 🎉</h2>
+            <p style="margin-top: 10px; color: #666;">คุณคีบได้รางวัลพิเศษได้แก่...</p>
+            <div class="coupon-card" id="couponText">คูปองกินชาบูฟรี 1 มื้อ 🥩</div>
+            <p style="margin-bottom: 20px; font-size: 14px; color: #ff3366;">*มีผลบังคับใช้ตลอดไป ห้ามปฏิเสธ! 😉</p>
+            <button class="close-btn" onclick="closeModal()">เล่นอีกรอบ</button>
+        </div>
+    </div>
+
+    <script>
+        // รายการคูปองที่คุณสามารถปรับเปลี่ยนตามใจชอบได้เลยครับ!
+        const coupons = [
+            "คูปองตามใจ 1 วัน 👑",
+            "คูปองกินชาบู/หมูกระทะฟรี 1 มื้อ 🥩",
+            "คูปองนวดไหล่/นวดตัว 30 นาที 💆‍♂️",
+            "คูปองยกเว้นความผิดงอน 1 ครั้ง 🥺",
+            "คูปองพาไปเที่ยวต่างจังหวัด 1 ทริป 🚗",
+            "คูปองห้ามบ่นตอนเล่นเกม 1 วัน 🎮",
+            "คูปองจุ๊บเหม่งฟรี 10 ครั้ง 💋"
+        ];
+
+        const clawArm = document.getElementById('clawArm');
+        const catchBtn = document.getElementById('catchBtn');
+        const resultModal = document.getElementById('resultModal');
+        const couponText = document.getElementById('couponText');
+
+        function startClaw() {
+            catchBtn.disabled = true;
+            const randomX = Math.floor(Math.random() * 60) + 20;
+            clawArm.style.left = randomX + '%';
+
+            setTimeout(() => {
+                clawArm.style.height = '220px';
+            }, 600);
+
+            setTimeout(() => {
+                clawArm.style.height = '40px';
+            }, 1600);
+
+            setTimeout(() => {
+                const randomIndex = Math.floor(Math.random() * coupons.length);
+                couponText.innerText = coupons[randomIndex];
+                resultModal.style.display = 'flex';
+            }, 2300);
+        }
+
+        function closeModal() {
+            resultModal.style.display = 'none';
+            clawArm.style.left = '50%';
+            catchBtn.disabled = false;
+        }
+    </script>
+</body>
+</html>
